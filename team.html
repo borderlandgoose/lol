@@ -243,7 +243,7 @@ function pickTeams(players, k) {
   const n = players.length;
   const comb = combos(n, k);
   const cands = new Map();
-  const TRIALS = 400;
+  const TRIALS = 600;
 
   for (let t = 0; t < TRIALS; t++) {
     const noisy = players.map(p => p.s + gauss(Math.random) * sigmaFor(p.g));
@@ -277,7 +277,7 @@ function pickTeams(players, k) {
   if (!items.length) return null;
 
   // 前 33% 作为合格池
-  let pool = items.slice(0, Math.max(8, Math.floor(items.length * 0.33)));
+  let pool = items.slice(0, Math.max(12, Math.floor(items.length * 0.55)));
 
   // 排除最近用过的
   const filtered = pool.filter(x => {
@@ -287,12 +287,12 @@ function pickTeams(players, k) {
   if (filtered.length) pool = filtered;
 
   // 只在前 60% 里抽，兼顾公平与变化
-  pool = pool.slice(0, Math.max(4, Math.floor(pool.length * 0.6)));
+  pool = pool.slice(0, Math.max(6, Math.floor(pool.length * 0.9)));
 
   const pick = pool[Math.floor(Math.random() * pool.length)];
   const sig = pick.A.map(p => p.name).sort().join("|");
   lastSigs.push(sig);
-  if (lastSigs.length > 8) lastSigs.shift();
+  if (lastSigs.length > 20) lastSigs.shift();
 
   return pick;
 }
