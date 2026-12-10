@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分队 · 海克斯大乱斗</title>
+<style>
+
+:root{
+  --bg:#0d1117; --bg-elev:#161b22; --bg-soft:#1c2128;
+  --line:#21262d; --line-strong:#30363d;
+  --fg:#e6edf3; --fg-2:#c9d1d9; --fg-3:#8b949e; --fg-4:#6e7681; --fg-5:#484f58;
+  --green:#2ea043; --green-soft:#0d1f12; --blue:#79c0ff; --gold:#f5c542;
+  --purple:#a371f7; --red:#f85149;
+  --tier-s:#f0883e; --tier-a:#2ea043; --tier-b:#58a6ff; --tier-c:#8b949e; --tier-d:#6e7681;
+  --r:8px; --r-lg:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg-2);
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+       "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* 页头 */
+.site-head{
+  max-width:1400px; margin:0 auto; padding:22px 24px 18px;
+  border-bottom:1px solid var(--line);
+}
+.head-top{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; margin-bottom:14px;
+}
+.brand{display:flex; align-items:baseline; gap:10px; min-width:0}
+.brand h1{
+  margin:0; font-size:19px; font-weight:700; color:var(--fg);
+  letter-spacing:.3px; white-space:nowrap;
+}
+.brand .sub{font-size:12.5px; color:var(--fg-4); white-space:nowrap}
+.nav-pill{
+  display:inline-flex; align-items:center; gap:5px; flex:0 0 auto;
+  font-size:12.5px; color:var(--fg-3);
+  padding:5px 12px; border:1px solid var(--line-strong);
+  border-radius:999px; transition:.15s;
+}
+.nav-pill:hover{color:var(--green); border-color:var(--green); background:var(--green-soft)}
+.nav-pill b{color:var(--fg-2); font-weight:600}
+
+/* 统计行 */
+.stat-row{
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+.stat{
+  display:flex; align-items:baseline; gap:6px;
+  padding:5px 11px; background:var(--bg-elev);
+  border:1px solid var(--line); border-radius:var(--r);
+}
+.stat b{
+  font-size:14px; font-weight:700; color:var(--fg);
+  font-variant-numeric:tabular-nums;
+}
+.stat span{font-size:11.5px; color:var(--fg-4)}
+
+/* 页脚 */
+.site-foot{
+  max-width:1400px; margin:0 auto; padding:24px;
+  border-top:1px solid var(--line);
+  color:var(--fg-5); font-size:11.5px;
+}
+
+/* 内容容器 */
+.page{max-width:1400px; margin:0 auto; padding:20px 24px 56px}
+
+@media(max-width:820px){
+  .site-head{padding:16px 16px 14px}
+  .head-top{margin-bottom:12px; gap:10px}
+  .brand h1{font-size:16.5px}
+  .brand .sub{display:none}
+  .nav-pill{font-size:12px; padding:4px 10px}
+  .stat{padding:4px 9px}
+  .stat b{font-size:13px}
+  .stat span{font-size:11px}
+  .page{padding:14px 16px 40px}
+  .site-foot{padding:18px 16px}
+}
+
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.btn{background:var(--bg-elev);border:1px solid var(--line-strong);color:var(--fg-2);
+     border-radius:var(--r);padding:8px 16px;font:inherit;font-size:13.5px;
+     cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary{background:var(--green-soft);border-color:rgba(46,160,67,.5);color:var(--green)}
+.btn.primary:hover{background:rgba(46,160,67,.2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hint{color:var(--fg-4);font-size:12.5px;margin-left:auto}
+
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-bottom:22px}
+.pc{display:flex;align-items:center;gap:9px;padding:8px 11px;background:var(--bg-elev);
+    border:1px solid var(--line);border-radius:var(--r);cursor:pointer;transition:.12s;
+    user-select:none}
+.pc:hover{border-color:var(--line-strong)}
+.pc.on{border-color:var(--green);background:var(--green-soft)}
+.pc.dim{opacity:.42}
+.pc input{display:none}
+.pc .t{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:3px;flex:0 0 auto}
+.pc .nm{flex:1;font-size:13px;color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .st{font-size:13px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+
+.result{display:none}
+.result.on{display:block}
+.diffbar{display:flex;align-items:center;gap:14px;margin-bottom:16px;
+          padding:12px 16px;background:var(--bg-elev);border:1px solid var(--line);
+          border-radius:var(--r-lg)}
+.diffbar .k{color:var(--fg-4);font-size:12.5px}
+.diffbar .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.diffbar .v.good{color:var(--green)}
+.diffbar .v.mid{color:var(--gold)}
+.diffbar .v.bad{color:var(--red)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.team{border:1px solid var(--line);border-radius:var(--r-lg);padding:14px}
+.team h3{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--fg);
+          display:flex;justify-content:space-between;align-items:baseline}
+.team h3 em{font-style:normal;font-size:12.5px;color:var(--fg-4);font-weight:400}
+.tp{display:flex;align-items:center;gap:9px;padding:7px 9px;background:var(--bg);
+     border:1px solid var(--line);border-radius:var(--r);margin-bottom:7px}
+.tp:last-child{margin-bottom:0}
+.tp .t{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:3px;flex:0 0 auto}
+.tp .nm{flex:1;font-size:13.5px;color:var(--fg);font-weight:600;
+         overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp .g{color:var(--fg-4);font-size:11.5px;flex:0 0 auto}
+.tp .st{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.empty{color:var(--fg-5);text-align:center;padding:40px 0}
+
+@media(max-width:820px){
+  .teams{grid-template-columns:1fr}
+  .pool{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .hint{margin-left:0;width:100%}
+}
+</style></head><body>
+<header class="site-head">
+  <div class="head-top">
+    <div class="brand"><h1>分队</h1><span class="sub">海克斯大乱斗 · 自定义</span></div>
+    <a class="nav-pill" href="index.html">← 人员档案</a>
+  </div>
+  <div class="stat-row"><div class="stat"><b>149</b><span>有效对局</span></div><div class="stat"><b>71</b><span>玩家总数</span></div><div class="stat"><b>71</b><span>可分队人数</span></div></div>
+</header>
+<div class="page">
+
+<div class="bar">
+  <button class="btn" id="selAll">全选</button>
+  <button class="btn" id="selNone">清空</button>
+  <button class="btn" id="selTop">选前 10</button>
+  <button class="btn primary" id="go">开始分队</button>
+  <span class="hint" id="cnt">已选 0 人</span>
+</div>
+
+<div class="pool" id="pool"></div>
+
+<div class="result" id="result">
+  <div class="diffbar">
+    <span class="k">强度差</span>
+    <span class="v" id="diffv">—</span>
+    <span class="k" id="diffhint"></span>
+    <button class="btn" id="again" style="margin-left:auto">换一种分法</button>
+  </div>
+  <div class="teams">
+    <div class="team" id="teamA"></div>
+    <div class="team" id="teamB"></div>
+  </div>
+</div>
+
+</div>
+<footer class="site-foot">只读页面 · 数据来自本地档案导出 · 不含账号信息</footer>
+
+<script>
+const DATA = [{"name":"热心的树叶#47657","s":91.6,"g":58,"t":"S","w":65.5,"kda":3.67,"dmg":78.3,"ast":52.1,"n":"打了58场65%胜率，输出和伤害都很高，但扛伤偏少，人头拿得并不多"},{"name":"不要说话#59223","s":91.0,"g":12,"t":"S","w":75.0,"kda":3.52,"dmg":85.7,"ast":48.8,"n":"只打了12场但赢下9局，每把伤害都爆表，承伤也高，玩得凶但不够稳"},{"name":"sawa111#75618","s":86.7,"g":13,"t":"S","w":84.6,"kda":3.48,"dmg":66.2,"ast":73.7,"n":"参团率特别高，击杀占比低纯靠助攻，玩了13场赢了11把，胜率惊人"},{"name":"别打名名惹#62828","s":83.3,"g":41,"t":"A","w":73.2,"kda":4.01,"dmg":61.3,"ast":59.2,"n":"73%胜率打了41场，参团和生存都还行，但输出和承伤在同局里都偏中下游"},{"name":"小惊情#61142","s":82.8,"g":11,"t":"A","w":72.7,"kda":4.42,"dmg":62.8,"ast":48.8,"n":"11场赢8场，经济拿得多，生存能力不错，但输出和参团在同局里不算突出"},{"name":"世界末日#38244","s":79.4,"g":12,"t":"A","w":83.3,"kda":5.49,"dmg":33.3,"ast":79.8,"n":"12 场赢了 10 场，生存和参团都在 80 分位，一个不太会死但也不怎么输出的辅助"},{"name":"怎奈何路遥远#12305","s":78.4,"g":49,"t":"A","w":42.9,"kda":4.24,"dmg":49.7,"ast":61.6,"n":"MVP 和 SVP 加起来拿了 26 个，将近一半局都是全场最亮眼的人，可惜胜率只有 43%"},{"name":"肥帅男#68547","s":77.3,"g":23,"t":"A","w":47.8,"kda":3.59,"dmg":67.5,"ast":50.0,"n":"输出和 DPM 都在 70 分位，数据很猛，奈何胜率没到五成，属于尽力但赢不了的类型"},{"name":"培根菜不好吃#50791","s":74.1,"g":87,"t":"A","w":58.6,"kda":3.57,"dmg":57.1,"ast":58.4,"n":"打了 87 场，胜率接近 60%，数据均衡，是那种稳定上分但风格不突出的选手"},{"name":"Elma#74068","s":73.6,"g":14,"t":"A","w":57.1,"kda":3.19,"dmg":79.9,"ast":32.5,"n":"场均伤害 4万9，输出百分位 80，典型的收割位打法，数据华丽但阵亡率也高"},{"name":"冬马和纱#56281","s":73.2,"g":7,"t":"A","w":57.1,"kda":3.86,"dmg":71.4,"ast":41.3,"n":"场均经济高得离谱，输出也是前段班，但最近几局没赢下来"},{"name":"极度悲伤的魔龙#52117","s":72.5,"g":62,"t":"A","w":67.7,"kda":2.93,"dmg":68.6,"ast":29.2,"n":"玩得最多胜率也高，输出顶级，就是死得有点多，参团也偏低"},{"name":"初念与往#63692","s":71.3,"g":14,"t":"A","w":85.7,"kda":3.22,"dmg":48.5,"ast":52.6,"n":"胜率惊人，打法偏助攻，不过生存位次比较靠后"},{"name":"阴雾天#68552","s":71.1,"g":10,"t":"A","w":50.0,"kda":3.96,"dmg":76.7,"ast":39.0,"n":"输出和DPM都非常高，MVP和SVP拿了不少，战绩有来有回"},{"name":"薯条恶魔#92586","s":71.0,"g":23,"t":"A","w":52.2,"kda":3.48,"dmg":76.4,"ast":41.1,"n":"输出很高，伤承比也大，生存和承伤数据显得有点脆"},{"name":"摸鱼王帕秋莉#59106","s":70.2,"g":19,"t":"A","w":73.7,"kda":2.97,"dmg":60.2,"ast":53.5,"n":"输出和参团都在中游水平，但生存能力比较低，容易成为集火目标。"},{"name":"无上魔爹#21353","s":69.8,"g":30,"t":"A","w":50.0,"kda":3.53,"dmg":68.8,"ast":42.8,"n":"伤害输出很高，但参团率偏低，经济不错但团战参与度有待提高。"},{"name":"武汉加油#31931","s":69.8,"g":17,"t":"A","w":64.7,"kda":3.37,"dmg":61.8,"ast":52.8,"n":"承伤和输出都高于平均水平，生存能力稍弱，经常出现在战斗第一线。"},{"name":"TwistedFate99#29304","s":69.5,"g":3,"t":"A","w":100.0,"kda":2.76,"dmg":81.5,"ast":55.6,"n":"三场全胜的战绩，输出和承伤百分位都非常高，但生存能力是短板。"},{"name":"小白勇闯三国#98248","s":69.1,"g":14,"t":"A","w":71.4,"kda":3.29,"dmg":32.9,"ast":57.0,"n":"输出偏低但承伤和参团都不错，典型的坦克打法，为团队扛下了不少伤害。"},{"name":"弱不禁风冈田武#63624","s":67.7,"g":3,"t":"B","w":100.0,"kda":5.19,"dmg":29.6,"ast":74.1,"n":"只打了三场全胜，助攻极多基本不拿头，生存能力比队友强一截"},{"name":"缪缪芏#94083","s":67.3,"g":55,"t":"B","w":60.0,"kda":3.3,"dmg":54.7,"ast":39.1,"n":"打了不少场胜率不错，输出和经济都略高于中位，拿过两次四杀"},{"name":"绝活哥恩混#84655","s":66.4,"g":5,"t":"B","w":60.0,"kda":4.04,"dmg":53.3,"ast":73.3,"n":"一天打了五把，参团率很高，经济在同局里领先不少"},{"name":"吐司回旋#79071","s":63.2,"g":7,"t":"B","w":42.9,"kda":3.97,"dmg":68.7,"ast":48.1,"n":"输出百分位很高但胜率不到一半，MVP和SVP都拿过，有点独木难支"},{"name":"Romance梅#45104","s":61.8,"g":69,"t":"B","w":37.7,"kda":3.07,"dmg":61.6,"ast":40.3,"n":"打了快70场胜率偏低，输出不错但死得太多，SVP比MVP还多5个"},{"name":"Evergarden薇#41034","s":60.8,"g":36,"t":"B","w":47.2,"kda":2.85,"dmg":64.2,"ast":47.4,"n":"打得挺多但胜率挣扎，输出挺高却总活不下来，SVP次数比MVP还多。"},{"name":"一道定江山#80200","s":60.3,"g":21,"t":"B","w":47.6,"kda":3.57,"dmg":49.1,"ast":62.1,"n":"打得像辅助，参团多但击杀占比极低，承伤比输出高，最近几局都输了。"},{"name":"听说我长了嘲讽脸#44587","s":59.8,"g":58,"t":"B","w":37.9,"kda":3.38,"dmg":44.0,"ast":49.2,"n":"打了快60场胜率不到四成，承伤和输出都不突出，但三杀四杀拿了不少。"},{"name":"雪春灯昼#42368","s":59.7,"g":8,"t":"B","w":50.0,"kda":3.76,"dmg":47.2,"ast":58.3,"n":"就玩过八场，承伤比输出高不少，一场蒙多拿了四杀一打五，但活下来不容易。"},{"name":"kiko#62539","s":59.0,"g":3,"t":"B","w":66.7,"kda":2.96,"dmg":85.7,"ast":14.3,"n":"只打了三局，输出和承伤都很高，但几乎不参团，人头自己收一半，输的那局数据也不错。"},{"name":"明日小路#25147","s":58.6,"g":14,"t":"B","w":35.7,"kda":3.59,"dmg":54.0,"ast":48.4,"n":"打了14场胜率不高，但补刀和经济位次都挺靠前，输出和承伤在中游徘徊，偏助攻的打法。"},{"name":"還是难眠#13286","s":58.4,"g":4,"t":"B","w":50.0,"kda":4.3,"dmg":86.1,"ast":13.9,"n":"输出能力顶尖，伤害占比很高，但参团率极低，属于独自carry型打法。"},{"name":"躺赢绝活哥#24692","s":58.3,"g":18,"t":"B","w":50.0,"kda":3.19,"dmg":56.3,"ast":57.6,"n":"参团很积极，但击杀占比偏低，拿了助攻人头归队友，像是个团队辅助手。"},{"name":"罚站小猫#48179","s":58.0,"g":1,"t":"B","w":0.0,"kda":5.36,"dmg":100.0,"ast":100.0,"n":"就玩过一局但数据爆炸，输出承伤参团全拉满了，可惜那局没赢下来。"},{"name":"别管我我有医保卡#33027","s":57.9,"g":12,"t":"B","w":66.7,"kda":2.48,"dmg":64.3,"ast":32.1,"n":"输出和承伤位次都不错，但生存能力很差，经常冲进去打一波就倒。"},{"name":"假人辅助变废为宝#48666","s":57.0,"g":20,"t":"B","w":60.0,"kda":3.36,"dmg":39.8,"ast":44.7,"n":"补刀快五十了，伤害承伤都在均线徘徊，玩得像个另类辅助"},{"name":"长生剑#62958","s":55.4,"g":23,"t":"B","w":34.8,"kda":2.93,"dmg":61.2,"ast":40.8,"n":"输出和经济都还行，但生存分太低了，动不动就死，难怪胜率上不去"},{"name":"玉玉二十载#44159","s":55.1,"g":12,"t":"B","w":66.7,"kda":2.97,"dmg":38.1,"ast":58.3,"n":"参团率是唯一亮点，打法挺团队的，不过都是八月份的记录了"},{"name":"甜甜小牛#97673","s":55.0,"g":46,"t":"B","w":39.1,"kda":3.23,"dmg":52.3,"ast":43.5,"n":"打了快五十场胜率却没过四成，SVP比MVP还多一个，经常尽力局"},{"name":"Die4u#64617","s":55.0,"g":12,"t":"B","w":25.0,"kda":3.02,"dmg":66.7,"ast":42.9,"n":"输出和承伤百分位都很高，但就是赢不了，数据好看输得彻底"},{"name":"满怀爱意i#61229","s":52.1,"g":11,"t":"B","w":54.5,"kda":3.4,"dmg":30.3,"ast":53.5,"n":"打了11场胜率过半，输出偏低但参团还行，最近三连败有点背"},{"name":"伊苏林蒂竹节虫#77105","s":52.1,"g":3,"t":"B","w":66.7,"kda":2.89,"dmg":52.4,"ast":19.0,"n":"只打三场拿了个四杀，DPM分位很高，但参团率低到只有19"},{"name":"纸偶人#46713","s":50.7,"g":7,"t":"B","w":42.9,"kda":2.87,"dmg":43.9,"ast":66.8,"n":"七场输多赢少，参团67算是很积极了，可惜生存位只有39"},{"name":"千雪不会玩101#49780","s":50.2,"g":21,"t":"B","w":57.1,"kda":3.44,"dmg":27.3,"ast":62.4,"n":"打了21场胜率57%，输出倒数但参团积极，典型的辅助打法"},{"name":"czxzzz#28476","s":50.0,"g":59,"t":"B","w":35.6,"kda":3.13,"dmg":42.1,"ast":46.5,"n":"打了59场胜率才36%，SVP比MVP多，经典尽力局局长"},{"name":"hellscreawow#73036","s":49.3,"g":4,"t":"C","w":50.0,"kda":3.15,"dmg":69.4,"ast":16.7,"n":"那天连打四局，人头收得一半，伤害是队里前三，就是不爱参团。"},{"name":"稻易子#81046","s":49.0,"g":12,"t":"C","w":50.0,"kda":3.39,"dmg":13.9,"ast":87.0,"n":"玩辅助的，参团率极高，人头基本都让了，就是经济倒数输出垫底。"},{"name":"泥头小车#73004","s":47.2,"g":7,"t":"C","w":42.9,"kda":2.96,"dmg":65.1,"ast":28.6,"n":"喜欢玩刺客，伤害打得不错，就是很容易死，参团率也不高。"},{"name":"已经在办理入学了#73098","s":46.1,"g":42,"t":"C","w":38.1,"kda":2.85,"dmg":39.7,"ast":44.9,"n":"打了四十多场胜率不到四成，承伤比输出高，扛得多但输得也多。"},{"name":"Teresa#61139","s":44.6,"g":41,"t":"C","w":34.1,"kda":3.14,"dmg":32.3,"ast":51.7,"n":"四十多场只赢十四局，输出和承伤都偏低，数据看着挺平均但赢不了。"},{"name":"奏者ww#70699","s":42.9,"g":11,"t":"C","w":36.4,"kda":2.77,"dmg":49.1,"ast":41.2,"n":"打了11场胜率不到四成，伤害承伤都是中游，生存比较差容易死。"},{"name":"神gun纪元#62457","s":41.1,"g":6,"t":"C","w":33.3,"kda":3.16,"dmg":44.4,"ast":50.0,"n":"玩得很少，胜率一般，但参团做得还行，就是伤害和承伤都偏低。"},{"name":"我唯唯诺诺#76173","s":40.3,"g":12,"t":"C","w":33.3,"kda":2.55,"dmg":36.9,"ast":47.6,"n":"英雄池挺杂的，各项数据都偏中下，赢的局不多，混得有点迷茫。"},{"name":"吃吃吃吃面丶#70926","s":39.0,"g":2,"t":"C","w":50.0,"kda":3.33,"dmg":22.2,"ast":55.6,"n":"就玩了两把，生存能力出奇地高，但输出和补刀在同队里都不算突出。"},{"name":"中单支援意外泡泉#51468","s":39.0,"g":2,"t":"C","w":50.0,"kda":2.35,"dmg":30.0,"ast":70.0,"n":"同样只打了两场，参团非常积极，可惜输出和承伤都有点跟不上。"},{"name":"超级小元#36903","s":37.8,"g":18,"t":"C","w":50.0,"kda":2.88,"dmg":26.2,"ast":46.1,"n":"补刀只有29个，经济垫底，伤害很低但会帮着扛一点。"},{"name":"生仔未必就系福#81857","s":37.6,"g":6,"t":"C","w":33.3,"kda":3.04,"dmg":36.3,"ast":31.9,"n":"参团偏低，偶尔能打出高光局但输多赢少，活跃时间太短了。"},{"name":"种田流谋吕布#55923","s":34.0,"g":6,"t":"C","w":33.3,"kda":2.93,"dmg":42.6,"ast":51.9,"n":"经济倒数第一，钱全让给队友了，参团跟得上但生存比较差。"},{"name":"天才尤物#24861","s":33.2,"g":25,"t":"C","w":36.0,"kda":2.89,"dmg":18.9,"ast":57.7,"n":"打了25场胜率有点低，场均19个刀，纯辅助玩法但SVP拿了三个。"},{"name":"ikun杰哥#30072","s":32.9,"g":5,"t":"C","w":40.0,"kda":2.44,"dmg":35.6,"ast":8.9,"n":"参团率低得离谱，承伤挺高但经济没转化成作用，SVP拿得比胜场多。"},{"name":"Taki#49097","s":31.3,"g":4,"t":"C","w":50.0,"kda":3.17,"dmg":30.6,"ast":44.4,"n":"就玩了四局，数据普遍在三四成，胜率倒是有一半。"},{"name":"只因度#52871","s":30.1,"g":53,"t":"C","w":45.3,"kda":2.74,"dmg":8.1,"ast":40.4,"n":"打了53场还是C级，输出垫底，纯靠挨打混一混。"},{"name":"死庫水#80996","s":29.4,"g":12,"t":"C","w":16.7,"kda":2.13,"dmg":31.0,"ast":34.5,"n":"12局就赢了两场，SVP拿得比MVP多，评分看着不错但难赢。"},{"name":"暮雨晨风#58416","s":28.4,"g":7,"t":"C","w":14.3,"kda":3.01,"dmg":22.0,"ast":42.9,"n":"七局只赢了一场，评分一直不低，但就是很难赢下来。"},{"name":"Elf丶樱祈#17862","s":26.8,"g":2,"t":"D","w":50.0,"kda":1.71,"dmg":22.2,"ast":50.0,"n":"只打了两场，数据惨淡，生存和输出都不太行。"},{"name":"shian#84029","s":25.9,"g":28,"t":"D","w":32.1,"kda":2.37,"dmg":23.8,"ast":34.4,"n":"坦克玩得多，补刀只有27个，一场能死10次以上，生存和参团都偏低。"},{"name":"陪你度过漫长岁月#29440","s":24.9,"g":23,"t":"D","w":34.8,"kda":2.96,"dmg":15.8,"ast":55.3,"n":"参团率是中游，但输出垫底，经济也差，主要都在给助攻。"},{"name":"投降点否折磨队友#55663","s":20.5,"g":2,"t":"D","w":0.0,"kda":2.05,"dmg":50.0,"ast":5.6,"n":"只打了两场卡兹克和凯特琳，经济吃得高但参团倒数第一，生存是零。"},{"name":"齐柏林伯爵#80248","s":5.7,"g":2,"t":"D","w":0.0,"kda":2.05,"dmg":5.6,"ast":44.4,"n":"承伤很高但死亡率也高，补刀才12个，经济百分位是零，打得太穷了。"},{"name":"苍州州#39404","s":5.5,"g":10,"t":"D","w":30.0,"kda":1.7,"dmg":7.8,"ast":25.9,"n":"打得很肉，承伤75百分位，但输出和生存都很低，经济也差，赢了也累。"},{"name":"唯黄粱一梦#23002","s":0.0,"g":2,"t":"D","w":0.0,"kda":1.41,"dmg":5.6,"ast":22.2,"n":"就玩过两把，输得比较惨，伤害和生存垫底，扛了不少伤但没啥用。"}];
+const TIER = {"S": "#f0883e", "A": "#2ea043", "B": "#58a6ff", "C": "#8b949e", "D": "#6e7681"};
+
+const $ = id => document.getElementById(id);
+let picked = new Set();
+let lastSigs = [];
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+}
+
+function sigmaFor(g) {
+  return Math.max(1.4, 7.0 / Math.sqrt(Math.max(g, 1)));
+}
+
+function renderPool() {
+  $("pool").innerHTML = DATA.map(p => {
+    const on = picked.has(p.name) ? " on" : "";
+    const dim = p.g <= 5 ? " dim" : "";
+    return `<label class="pc${on}${dim}" data-n="${esc(p.name)}">
+      <span class="t" style="background:${TIER[p.t]}22;color:${TIER[p.t]}">${p.t}</span>
+      <span class="nm">${esc(p.name)}</span>
+      <span class="st">${p.s}</span>
+    </label>`;
+  }).join("");
+  $("pool").querySelectorAll(".pc").forEach(el => {
+    el.onclick = () => {
+      const n = el.dataset.n;
+      if (picked.has(n)) picked.delete(n); else picked.add(n);
+      el.classList.toggle("on");
+      updateCnt();
+    };
+  });
+  updateCnt();
+}
+
+function updateCnt() {
+  $("cnt").textContent = `已选 ${picked.size} 人`;
+  $("go").disabled = picked.size < 2;
+}
+
+function gauss(rng) {
+  let u = 0, v = 0;
+  while (u === 0) u = rng();
+  while (v === 0) v = rng();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+// 组合枚举：从 0..n-1 里取 k 个的所有下标
+function combos(n, k) {
+  const out = [];
+  const idx = Array.from({length: k}, (_, i) => i);
+  while (true) {
+    out.push(idx.slice());
+    let i = k - 1;
+    while (i >= 0 && idx[i] === n - k + i) i--;
+    if (i < 0) break;
+    idx[i]++;
+    for (let j = i + 1; j < k; j++) idx[j] = idx[j - 1] + 1;
+  }
+  return out;
+}
+
+// 多轮扰动 -> 收集候选 -> 合格池随机
+function pickTeams(players, k) {
+  const n = players.length;
+  const comb = combos(n, k);
+  const cands = new Map();
+  const TRIALS = 400;
+
+  for (let t = 0; t < TRIALS; t++) {
+    const noisy = players.map(p => p.s + gauss(Math.random) * sigmaFor(p.g));
+    let best = [];
+    for (const c of comb) {
+      const cs = new Set(c);
+      let sa = 0, sb = 0;
+      for (let i = 0; i < n; i++) {
+        if (cs.has(i)) sa += noisy[i]; else sb += noisy[i];
+      }
+      best.push([Math.abs(sa - sb), c]);
+    }
+    best.sort((x, y) => x[0] - y[0]);
+    for (const [, c] of best.slice(0, 5)) {
+      const cs = new Set(c);
+      const A = [], B = [];
+      let sa = 0, sb = 0;
+      for (let i = 0; i < n; i++) {
+        if (cs.has(i)) { A.push(players[i]); sa += players[i].s; }
+        else { B.push(players[i]); sb += players[i].s; }
+      }
+      const sig = A.map(p => p.name).sort().join("|");
+      const d = Math.abs(sa - sb);
+      if (!cands.has(sig) || d < cands.get(sig).d) {
+        cands.set(sig, {d, A, B});
+      }
+    }
+  }
+
+  let items = [...cands.values()].sort((x, y) => x.d - y.d);
+  if (!items.length) return null;
+
+  // 前 33% 作为合格池
+  let pool = items.slice(0, Math.max(8, Math.floor(items.length * 0.33)));
+
+  // 排除最近用过的
+  const filtered = pool.filter(x => {
+    const sig = x.A.map(p => p.name).sort().join("|");
+    return !lastSigs.includes(sig);
+  });
+  if (filtered.length) pool = filtered;
+
+  // 只在前 60% 里抽，兼顾公平与变化
+  pool = pool.slice(0, Math.max(4, Math.floor(pool.length * 0.6)));
+
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const sig = pick.A.map(p => p.name).sort().join("|");
+  lastSigs.push(sig);
+  if (lastSigs.length > 8) lastSigs.shift();
+
+  return pick;
+}
+
+function renderTeam(el, label, team) {
+  const sum = team.reduce((a, p) => a + p.s, 0);
+  const sorted = team.slice().sort((a, b) => b.s - a.s);
+  el.innerHTML = `<h3>${label} <em>合计 ${sum.toFixed(1)}</em></h3>` +
+    sorted.map(p => `
+      <div class="tp">
+        <span class="t" style="background:${TIER[p.t]}22;color:${TIER[p.t]}">${p.t}</span>
+        <span class="nm">${esc(p.name)}</span>
+        <span class="g">${p.g}场</span>
+        <span class="st" style="color:${TIER[p.t]}">${p.s}</span>
+      </div>`).join("");
+}
+
+function doSplit() {
+  const players = DATA.filter(p => picked.has(p.name));
+  if (players.length < 2) return;
+  const k = Math.floor(players.length / 2);
+  if (players.length % 2 !== 0) {
+    alert("人数是奇数，会有一人不上场。请调整到偶数。");
+    return;
+  }
+
+  const r = pickTeams(players, k);
+  if (!r) { alert("没找到合适的分法"); return; }
+
+  $("result").classList.add("on");
+  renderTeam($("teamA"), "A 队", r.A);
+  renderTeam($("teamB"), "B 队", r.B);
+
+  const v = $("diffv");
+  v.textContent = r.d.toFixed(1);
+  v.className = "v " + (r.d < 3 ? "good" : r.d < 8 ? "mid" : "bad");
+  $("diffhint").textContent =
+    r.d < 3 ? "很均衡" : r.d < 8 ? "略有差距" : "差距偏大，建议再换一种";
+}
+
+$("selAll").onclick = () => { picked = new Set(DATA.map(p => p.name)); renderPool(); };
+$("selNone").onclick = () => { picked.clear(); renderPool(); $("result").classList.remove("on"); };
+$("selTop").onclick = () => {
+  picked = new Set(DATA.filter(p => p.g > 5).slice(0, 10).map(p => p.name));
+  renderPool();
+};
+$("go").onclick = doSplit;
+$("again").onclick = doSplit;
+
+renderPool();
+</script>
+</body></html>
