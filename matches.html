@@ -217,7 +217,7 @@ function renderList() {
     return `<div class="lrow" onclick="openMatch('${m.id}')">
       <span class="t">${m.time}</span>
       <span class="d">${fmtDur(m.dur)}</span>
-      <span class="m">${m.q===3270?"自定义":"其他"}${hasRev?" · 有评语":""}</span>
+      <span class="m">${m.q===3270?"自定义":"其他"}${hasRev?'<i class="dot"></i>':""}</span>
       <span class="p">${esc(top.c)}　${esc(top.n)}</span>
       <span class="g">${fmtK(top.dm)}</span>
       <span class="v">查看 ›</span>
