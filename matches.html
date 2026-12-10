@@ -146,7 +146,7 @@ function renderList() {
 }
 
 function openMatch(gid) {
-  const m = DATA.matches.find(x => x.id === gid);
+  const m = DATA.find(x => x.id === gid);
   if (!m) return;
   document.getElementById("listView").style.display = "none";
   document.getElementById("detailView").classList.add("on");
