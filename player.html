@@ -283,14 +283,16 @@ function render(name) {
     ["场均补刀", p.cs],
     ["每分钟输出", p.dpm ? p.dpm.toLocaleString() : "—"],
     ["场均死亡", p.deaths],
-    ["均分", p.score],
-    ["近期均分", p.recent],
+    ["游戏内均分", p.score],
+    ["近期游戏分", p.recent],
     ["活跃天数", p.days + " 天"],
   ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
 
-  const wk = p.weekly.map(x => x.s);
+  // 游戏内评分 0-15 换算到 0-100，和整体分同量纲
+  const conv = v => Math.max(0, Math.min(100, (v - 6) / 9 * 100));
+  const wk = p.weekly.map(x => conv(x.s));
   const wl = p.weekly.map(x => (x.d || "").slice(5));
-  const dy = p.daily.map(x => x.s);
+  const dy = p.daily.map(x => conv(x.s));
   const dl = p.daily.map(x => (x.d || "").slice(5));
 
   const resHtml = p.res.map(w => `<i class="wr ${w ? "w" : "l"}">${w ? "胜" : "负"}</i>`).join("") || '<span class="empty">无记录</span>';
@@ -327,12 +329,12 @@ function render(name) {
     </div>
 
     <div class="sec">
-      <div class="sectitle">分数变化 · 按周</div>
+      <div class="sectitle">整体分变化 · 按周（0-100）</div>
       <div class="chartbox">${wk.length > 1 ? spark(wk, wl, "#58a6ff", 900, 150) : '<div class="empty">周数据不足</div>'}</div>
     </div>
 
     <div class="sec">
-      <div class="sectitle">分数变化 · 按天</div>
+      <div class="sectitle">整体分变化 · 按天（0-100）</div>
       <div class="chartbox">${dy.length > 1 ? spark(dy, dl, "#2ea043", 900, 150) : '<div class="empty">日数据不足</div>'}</div>
     </div>
 
