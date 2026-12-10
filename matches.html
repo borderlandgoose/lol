@@ -7,6 +7,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:#0d1117;color:#c9d1d9;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 header{padding:26px 24px 18px;border-bottom:1px solid #21262d;max-width:1400px;margin:0 auto}
+.topbar{margin-bottom:12px}
+.backlink{display:inline-block;color:#8b949e;text-decoration:none;font-size:13px;padding:5px 12px;border:1px solid #30363d;border-radius:6px;transition:.15s}
+.backlink:hover{color:#2ea043;border-color:#2ea043;background:#0d1f12}
 h1{margin:0 0 6px;font-size:20px;font-weight:700;color:#f0f6fc}
 h1 span{color:#6e7681;font-weight:400;font-size:14px;margin-left:8px}
 .sum{display:flex;gap:22px;flex-wrap:wrap;color:#7d8590;font-size:12.5px}
@@ -17,16 +20,17 @@ input[type=text]{flex:1;min-width:200px;max-width:340px;background:#0d1117;borde
 input[type=text]:focus{border-color:#2ea043}
 .sel{background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;font:inherit;padding:8px 12px;cursor:pointer}
 .cnt{color:#6e7681;font-size:12.5px;margin-left:auto}
-.lhdr,.lrow{display:grid;grid-template-columns:146px 66px 74px 1fr 76px 54px;gap:10px;align-items:center;padding:9px 10px}
+.lhdr,.lrow{display:grid;grid-template-columns:140px 62px 96px 1fr 70px 62px;gap:10px;align-items:center;padding:9px 10px}
 .lhdr{font-size:11px;color:#484f58;border-bottom:1px solid #21262d}
 .lrow{border-bottom:1px solid #161b22;font-size:13px;cursor:pointer;transition:background .1s}
 .lrow:hover{background:#161b22}
 .lrow .t{color:#c9d1d9;font-variant-numeric:tabular-nums}
 .lrow .d{color:#6e7681;font-variant-numeric:tabular-nums}
-.lrow .m{font-size:11px;color:#79c0ff}
+.lrow .m{font-size:11px;color:#79c0ff;white-space:nowrap}
+.lrow .m .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#2ea043;margin-left:5px;vertical-align:middle}
 .lrow .p{color:#8b949e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lrow .g{color:#f5c542;text-align:right;font-variant-numeric:tabular-nums}
-.lrow .v{color:#484f58;font-size:12px;text-align:right}
+.lrow .v{color:#484f58;font-size:12px;text-align:right;white-space:nowrap}
 .lrow:hover .v{color:#2ea043}
 #more{text-align:center;margin-top:16px}
 #more button{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:6px;padding:8px 18px;font:inherit;cursor:pointer}
@@ -63,6 +67,7 @@ footer a:hover{color:#2ea043}
 }
 </style></head><body>
 <header>
+<div class="topbar"><a class="backlink" href="index.html">← 人员档案</a></div>
 <h1>对局库<span>海克斯大乱斗 · 自定义</span></h1>
 <div class="sum">
 <div><b>70</b>局</div>
@@ -96,7 +101,7 @@ footer a:hover{color:#2ea043}
 </div>
 
 <footer>
-  只读页面 · 数据来自本地抓取后导出，不含账号信息 · <a href="index.html">返回人员档案</a>
+  只读页面 · 数据来自本地抓取后导出，不含账号信息
 </footer>
 
 <script>
