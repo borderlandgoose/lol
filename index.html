@@ -183,6 +183,22 @@ html,body{max-width:100%; overflow-x:hidden}
       overflow:hidden;transition:.15s}
 .card:hover{border-color:var(--tc);transform:translateY(-2px)}
 .card.dim{opacity:.45}
+
+/* 长期未战：裂纹 + 降饱和 */
+.card[data-idle]{filter:saturate(.68);border-color:rgba(248,81,73,.22)}
+.card[data-idle]::before{background:linear-gradient(90deg,transparent,rgba(248,81,73,.5),transparent)}
+.card[data-idle]::after{
+  background:linear-gradient(135deg,rgba(248,81,73,.55) 0%,transparent 30%,transparent 70%,rgba(248,81,73,.55) 100%),
+             linear-gradient(62deg,transparent 46%,rgba(248,81,73,.22) 47%,transparent 48%),
+             linear-gradient(118deg,transparent 71%,rgba(248,81,73,.18) 72%,transparent 73%);
+}
+.crack{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;border-radius:inherit}
+.crack svg{width:100%;height:100%;display:block}
+.idletag{position:absolute;top:7px;right:8px;z-index:3;
+         background:rgba(248,81,73,.14);color:#f85149;
+         border:1px solid rgba(248,81,73,.32);border-radius:4px;
+         padding:1px 6px;font-size:10px;font-weight:700;letter-spacing:.2px;
+         font-variant-numeric:tabular-nums}}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
               background:linear-gradient(90deg,transparent,var(--tc),transparent);
               opacity:.85}
@@ -257,10 +273,11 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="stat-row"><div class="stat"><b>126</b><span>有效对局</span></div><div class="stat"><b>45</b><span>玩家总数</span></div><div class="stat"><b>35</b><span>登场 >5 局</span></div><div class="stat"><b>9.36</b><span>均分基准</span></div><div class="stat"><b>08-17 → 12-11</b><span>时间跨度</span></div></div>
 </header>
 <div class="page">
-<div class="stamp">数据更新于 2026-12-12 01:32</div>
+<div class="stamp">数据更新于 2026-12-12 01:48</div>
 <div class="grid">
 <div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="热心的树叶#47657" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#1</span><span class="tier">S</span></span>
     <span class="strength">98.3</span>
@@ -273,6 +290,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="小惊情#61142" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#2</span><span class="tier">S</span></span>
     <span class="strength">91.0</span>
@@ -285,6 +303,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="别打名名惹#62828" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#3</span><span class="tier">S</span></span>
     <span class="strength">88.3</span>
@@ -297,6 +316,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="怎奈何路遥远#12305" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#4</span><span class="tier">S</span></span>
     <span class="strength">86.2</span>
@@ -309,6 +329,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="sawa111#75618" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#5</span><span class="tier">A</span></span>
     <span class="strength">84.1</span>
@@ -321,6 +342,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="无上魔爹#21353" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#6</span><span class="tier">A</span></span>
     <span class="strength">83.1</span>
@@ -333,6 +355,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="培根菜不好吃#50791" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#7</span><span class="tier">A</span></span>
     <span class="strength">79.4</span>
@@ -345,6 +368,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="摸鱼王帕秋莉#59106" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#8</span><span class="tier">A</span></span>
     <span class="strength">78.1</span>
@@ -357,6 +381,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="缪缪芏#94083" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#9</span><span class="tier">A</span></span>
     <span class="strength">75.9</span>
@@ -367,8 +392,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">72 场 · 胜率 61.1%</div>
 </div>
-<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" data-idle="113" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="初念与往#63692" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">113 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank">#10</span><span class="tier">A</span></span>
     <span class="strength">74.3</span>
@@ -381,6 +407,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="听说我长了嘲讽脸#44587" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#11</span><span class="tier">A</span></span>
     <span class="strength">71.9</span>
@@ -393,6 +420,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="Romance梅#45104" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#12</span><span class="tier">A</span></span>
     <span class="strength">71.7</span>
@@ -405,6 +433,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="小白勇闯三国#98248" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#13</span><span class="tier">A</span></span>
     <span class="strength">71.3</span>
@@ -417,6 +446,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="极度悲伤的魔龙#52117" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#14</span><span class="tier">A</span></span>
     <span class="strength">70.4</span>
@@ -429,6 +459,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="一道定江山#80200" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#15</span><span class="tier">A</span></span>
     <span class="strength">69.9</span>
@@ -441,6 +472,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="Evergarden薇#41034" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#16</span><span class="tier">A</span></span>
     <span class="strength">68.8</span>
@@ -453,6 +485,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="躺赢绝活哥#24692" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#17</span><span class="tier">B</span></span>
     <span class="strength">66.9</span>
@@ -465,6 +498,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="假人辅助变废为宝#48666" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#18</span><span class="tier">B</span></span>
     <span class="strength">66.3</span>
@@ -477,6 +511,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="czxzzz#28476" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#19</span><span class="tier">B</span></span>
     <span class="strength">63.9</span>
@@ -489,6 +524,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="甜甜小牛#97673" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#20</span><span class="tier">B</span></span>
     <span class="strength">62.6</span>
@@ -501,6 +537,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="长生剑#62958" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#21</span><span class="tier">B</span></span>
     <span class="strength">61.5</span>
@@ -513,6 +550,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="稻易子#81046" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#22</span><span class="tier">B</span></span>
     <span class="strength">57.4</span>
@@ -523,8 +561,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">12 场 · 胜率 50.0%</div>
 </div>
-<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" data-idle="110" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="纸偶人#46713" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">110 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank">#23</span><span class="tier">B</span></span>
     <span class="strength">56.2</span>
@@ -537,6 +576,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="已经在办理入学了#73098" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#24</span><span class="tier">B</span></span>
     <span class="strength">55.9</span>
@@ -549,6 +589,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="明日小路#25147" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#25</span><span class="tier">B</span></span>
     <span class="strength">54.8</span>
@@ -561,6 +602,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="满怀爱意i#61229" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#26</span><span class="tier">B</span></span>
     <span class="strength">53.1</span>
@@ -571,8 +613,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">11 场 · 胜率 54.5%</div>
 </div>
-<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" data-idle="114" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="神gun纪元#62457" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">114 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank">#27</span><span class="tier">C</span></span>
     <span class="strength">46.8</span>
@@ -585,6 +628,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="千雪不会玩101#49780" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#28</span><span class="tier">C</span></span>
     <span class="strength">46.6</span>
@@ -595,8 +639,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">22 场 · 胜率 59.1%</div>
 </div>
-<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" data-idle="112" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="生仔未必就系福#81857" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">112 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank">#29</span><span class="tier">C</span></span>
     <span class="strength">45.5</span>
@@ -609,6 +654,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="奏者ww#70699" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#30</span><span class="tier">C</span></span>
     <span class="strength">43.7</span>
@@ -621,6 +667,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="暮雨晨风#58416" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#31</span><span class="tier">C</span></span>
     <span class="strength">43.6</span>
@@ -633,6 +680,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="只因度#52871" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#32</span><span class="tier">C</span></span>
     <span class="strength">40.8</span>
@@ -643,8 +691,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">64 场 · 胜率 45.3%</div>
 </div>
-<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" data-idle="114" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="种田流谋吕布#55923" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">114 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank">#33</span><span class="tier">C</span></span>
     <span class="strength">38.6</span>
@@ -657,6 +706,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="shian#84029" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#34</span><span class="tier">C</span></span>
     <span class="strength">36.4</span>
@@ -669,6 +719,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="苍州州#39404" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank">#35</span><span class="tier">D</span></span>
     <span class="strength">17.5</span>
@@ -681,6 +732,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card dim" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="绝活哥恩混#84655" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">A</span></span>
     <span class="strength">71.5</span>
@@ -693,6 +745,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card dim" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="伊苏林蒂竹节虫#77105" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">B</span></span>
     <span class="strength">61.4</span>
@@ -705,6 +758,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="ikun杰哥#30072" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
     <span class="strength">41.6</span>
@@ -715,8 +769,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">5 场 · 胜率 40.0%</div>
 </div>
-<div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card dim" data-tier="C" data-idle="109" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="吃吃吃吃面丶#70926" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">109 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
     <span class="strength">40.1</span>
@@ -727,8 +782,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">2 场 · 胜率 50.0%</div>
 </div>
-<div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card dim" data-tier="C" data-idle="112" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="中单支援意外泡泉#51468" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">112 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
     <span class="strength">35.6</span>
@@ -741,6 +797,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="快手TV封神索#43229" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
     <span class="strength">32.3</span>
@@ -751,8 +808,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">1 场 · 胜率 0.0%</div>
 </div>
-<div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card dim" data-tier="D" data-idle="114" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="投降点否折磨队友#55663" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">114 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
     <span class="strength">27.0</span>
@@ -765,6 +823,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="Elf丶樱祈#17862" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
     <span class="strength">21.8</span>
@@ -775,8 +834,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="ndate">2026-12-12</div>
   <div class="meta">2 场 · 胜率 50.0%</div>
 </div>
-<div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card dim" data-tier="D" data-idle="116" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="齐柏林伯爵#80248" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  <span class="idletag">116 天未战</span><div class="crack"><svg viewBox="0 0 240 130" preserveAspectRatio="none"><path d="M0,24 L36,29 L57,15 L85,37 L111,31 L137,51 L165,45 L193,65 L221,59 L240,67" stroke="#f85149" stroke-opacity=".20" fill="none" stroke-width="1.4"/><path d="M15,0 L21,33 L13,59 L27,87 L19,113 L29,130" stroke="#f85149" stroke-opacity=".14" fill="none" stroke-width="1"/><path d="M57,15 L64,42 L58,66" stroke="#f85149" stroke-opacity=".10" fill="none" stroke-width="1"/></svg></div>
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
     <span class="strength">3.9</span>
@@ -789,6 +849,7 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 <div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="唯黄粱一梦#23002" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
+  
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
     <span class="strength">0.0</span>
