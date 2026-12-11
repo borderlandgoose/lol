@@ -95,14 +95,22 @@ html,body{max-width:100%; overflow-x:hidden}
 
 .ptop{display:flex;align-items:center;gap:12px;margin-bottom:4px;flex-wrap:wrap}
 .ptier{font-size:12px;font-weight:700;padding:3px 11px;border-radius:5px;letter-spacing:.5px}
-.pname{font-size:23px;font-weight:700;color:var(--fg);word-break:break-all}
+.pname{font-size:23px;font-weight:700;color:var(--fg);word-break:break-all;
+        text-shadow:0 0 26px var(--tc, transparent)}
 .pscore{margin-left:auto;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
 .pmeta{color:var(--fg-4);font-size:12.5px;margin-bottom:12px}
 .pnote{font-size:13.5px;line-height:1.65;color:#9aa4b0;border-left:3px solid var(--line-strong);
         padding:2px 0 2px 14px;margin-bottom:16px}
 
+.page{position:relative}
+.page::before{content:"";position:absolute;top:-90px;left:-40px;right:-40px;height:320px;
+              pointer-events:none;z-index:-1;
+              background:radial-gradient(70% 100% at 12% 0%,var(--tc, #7b8794) 0%,transparent 62%);
+              opacity:.13}
+
 .layout{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;margin-bottom:18px}
-.radarbig{width:100%;height:auto;max-width:260px}
+.radarbig{width:100%;height:auto;max-width:260px;
+           filter:drop-shadow(0 0 20px rgba(46,160,67,.22))}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--r);
        padding:9px 11px}
@@ -157,7 +165,31 @@ html,body{max-width:100%; overflow-x:hidden}
      border:1px solid var(--line);border-radius:6px;font-size:12.5px;color:var(--fg-2);
      cursor:help;transition:.12s;min-height:34px}
 .bdg:hover{border-color:var(--line-strong);background:var(--bg-soft)}
-.bdg b{color:var(--fg);font-variant-numeric:tabular-nums;font-weight:700}
+.bdg b{color:inherit;font-variant-numeric:tabular-nums;font-weight:700}
+
+/* 普通徽章配色 */
+.bdg.b-mvp{background:linear-gradient(135deg,#f5c542,#d99b1f);color:#1a1205;border-color:transparent}
+.bdg.b-svp{background:linear-gradient(135deg,#c3ccd9,#8d97a6);color:#10151b;border-color:transparent}
+.bdg.b-penta{background:linear-gradient(135deg,#f85149,#b3261e);color:#fff;border-color:transparent}
+.bdg.b-quad{background:linear-gradient(135deg,#a371f7,#7b4fd4);color:#fff;border-color:transparent}
+.bdg.b-triple{background:linear-gradient(135deg,#58a6ff,#2f6fb5);color:#fff;border-color:transparent}
+.bdg.b-dmg{background:linear-gradient(135deg,#f0883e,#b85f1e);color:#1a0d02;border-color:transparent}
+.bdg.b-tank{background:linear-gradient(135deg,#39c5cf,#1f8b94);color:#03211f;border-color:transparent}
+.bdg.b-ast{background:linear-gradient(135deg,#4fd1c5,#2a9d8f);color:#03211f;border-color:transparent}
+.bdg.b-gold{background:linear-gradient(135deg,#e3b341,#a67c1a);color:#1a1205;border-color:transparent}
+.bdg.b-cs{background:linear-gradient(135deg,#c69026,#8a5f14);color:#fff;border-color:transparent}
+.bdg.b-death{background:linear-gradient(135deg,#6e7681,#414a54);color:#e6edf3;border-color:transparent}
+.bdg.b-kda{background:linear-gradient(135deg,#2ea043,#1a7f37);color:#fff;border-color:transparent}
+
+/* 稀有彩蛋配色 */
+.egg.r-myth{background:linear-gradient(135deg,#ffd76e,#e8a317,#ffd76e);color:#2a1a00;
+            border-color:rgba(255,215,110,.75);box-shadow:0 0 10px rgba(245,197,66,.45);
+            animation:pulse 2.6s ease-in-out infinite}
+.egg.r-legend{background:linear-gradient(135deg,#c9a4ff,#8b5cf6);color:#1a0f2e;
+              border-color:rgba(201,164,255,.65);box-shadow:0 0 8px rgba(163,113,247,.4)}
+.egg.r-epic{background:linear-gradient(135deg,#7ea6f0,#4f7fd9);color:#f0f6ff;
+            border-color:rgba(126,166,240,.6);box-shadow:0 0 6px rgba(126,166,240,.3)}
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
 .egg{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:var(--bg-elev);
      border:1px solid rgba(188,140,255,.35);border-radius:6px;font-size:12.5px;
      color:#c9a6ff;cursor:pointer;transition:.12s;font:inherit;font-size:12.5px;min-height:34px}
@@ -291,18 +323,18 @@ const TIERC = {"S": "#f5c542", "A": "#b57bff", "B": "#4f9cf9", "C": "#7b8794", "
 const CHAMP_EN = {"安妮": "Annie", "奥拉夫": "Olaf", "加里奥": "Galio", "崔斯特": "TwistedFate", "赵信": "XinZhao", "厄加特": "Urgot", "乐芙兰": "Leblanc", "弗拉基米尔": "Vladimir", "费德提克": "Fiddlesticks", "凯尔": "Kayle", "易": "MasterYi", "阿利斯塔": "Alistar", "瑞兹": "Ryze", "赛恩": "Sion", "希维尔": "Sivir", "索拉卡": "Soraka", "提莫": "Teemo", "崔丝塔娜": "Tristana", "沃里克": "Warwick", "努努": "Nunu", "厄运小姐": "MissFortune", "艾希": "Ashe", "泰达米尔": "Tryndamere", "贾克斯": "Jax", "莫甘娜": "Morgana", "基兰": "Zilean", "辛吉德": "Singed", "伊芙琳": "Evelynn", "图奇": "Twitch", "卡尔萨斯": "Karthus", "科加斯": "Chogath", "阿木木": "Amumu", "拉莫斯": "Rammus", "艾尼维亚": "Anivia", "萨科": "Shaco", "蒙多医生": "DrMundo", "娑娜": "Sona", "卡萨丁": "Kassadin", "艾瑞莉娅": "Irelia", "迦娜": "Janna", "普朗克": "Gangplank", "库奇": "Corki", "卡尔玛": "Karma", "塔里克": "Taric", "维迦": "Veigar", "特朗德尔": "Trundle", "斯维因": "Swain", "凯特琳": "Caitlyn", "布里茨": "Blitzcrank", "墨菲特": "Malphite", "卡特琳娜": "Katarina", "魔腾": "Nocturne", "茂凯": "Maokai", "雷克顿": "Renekton", "嘉文四世": "JarvanIV", "伊莉丝": "Elise", "奥莉安娜": "Orianna", "孙悟空": "MonkeyKing", "布兰德": "Brand", "李青": "LeeSin", "薇恩": "Vayne", "兰博": "Rumble", "卡西奥佩娅": "Cassiopeia", "斯卡纳": "Skarner", "黑默丁格": "Heimerdinger", "内瑟斯": "Nasus", "奈德丽": "Nidalee", "乌迪尔": "Udyr", "波比": "Poppy", "古拉加斯": "Gragas", "潘森": "Pantheon", "伊泽瑞尔": "Ezreal", "莫德凯撒": "Mordekaiser", "约里克": "Yorick", "阿卡丽": "Akali", "凯南": "Kennen", "盖伦": "Garen", "蕾欧娜": "Leona", "玛尔扎哈": "Malzahar", "泰隆": "Talon", "锐雯": "Riven", "克格莫": "KogMaw", "慎": "Shen", "拉克丝": "Lux", "泽拉斯": "Xerath", "希瓦娜": "Shyvana", "阿狸": "Ahri", "格雷福斯": "Graves", "菲兹": "Fizz", "沃利贝尔": "Volibear", "雷恩加尔": "Rengar", "韦鲁斯": "Varus", "诺提勒斯": "Nautilus", "维克托": "Viktor", "瑟庄妮": "Sejuani", "菲奥娜": "Fiora", "吉格斯": "Ziggs", "璐璐": "Lulu", "德莱文": "Draven", "赫卡里姆": "Hecarim", "卡兹克": "Khazix", "德莱厄斯": "Darius", "杰斯": "Jayce", "丽桑卓": "Lissandra", "黛安娜": "Diana", "奎因": "Quinn", "辛德拉": "Syndra", "奥瑞利安·索尔": "AurelionSol", "凯隐": "Kayn", "佐伊": "Zoe", "婕拉": "Zyra", "卡莎": "Kaisa", "萨勒芬妮": "Seraphine", "迷失之牙": "Gnar", "扎克": "Zac", "亚索": "Yasuo", "维克兹": "Velkoz", "塔莉垭": "Taliyah", "卡蜜尔": "Camille", "阿克尚": "Akshan", "卑尔维斯": "Belveth", "布隆": "Braum", "烬": "Jhin", "千珏": "Kindred", "泽丽": "Zeri", "金克丝": "Jinx", "塔姆": "TahmKench", "贝蕾亚": "Briar", "佛耶戈": "Viego", "赛娜": "Senna", "卢锡安": "Lucian", "劫": "Zed", "克烈": "Kled", "艾克": "Ekko", "奇亚娜": "Qiyana", "蔚": "Vi", "亚托克斯": "Aatrox", "娜美": "Nami", "阿兹尔": "Azir", "悠米": "Yuumi", "莎弥拉": "Samira", "锤石": "Thresh", "俄洛伊": "Illaoi", "雷克塞": "RekSai", "艾翁": "Ivern", "卡莉丝塔": "Kalista", "巴德": "Bard", "洛": "Rakan", "霞": "Xayah", "奥恩": "Ornn", "塞拉斯": "Sylas", "妮蔻": "Neeko", "厄斐琉斯": "Aphelios", "芮尔": "Rell", "派克": "Pyke", "薇古丝": "Vex", "永恩": "Yone", "安蓓萨": "Ambessa", "瑟提": "Sett", "莉莉娅": "Lillia", "格温": "Gwen", "烈娜塔": "Renata", "阿萝拉": "Aurora", "尼菈": "Nilah", "奎桑提": "KSante", "斯莫德": "Smolder", "米利欧": "Milio", "彗": "Hwei", "纳亚菲利": "Naafiri"};
 
 const BADGES = {
-  mvp:   {t:"MVP",     tip:"本局系统评定的最佳玩家", cls:"b"},
-  svp:   {t:"SVP",     tip:"本局败方表现最佳", cls:"b"},
-  dmg:   {t:"输出王",   tip:"本局对英雄伤害全场最高", cls:"b"},
-  tank:  {t:"承伤王",   tip:"本局承受伤害全场最高", cls:"b"},
-  ast:   {t:"助攻王",   tip:"本局助攻全场最高", cls:"b"},
-  gold:  {t:"经济王",   tip:"本局金币收入全场最高", cls:"b"},
-  cs:    {t:"补刀王",   tip:"本局补刀数全场最高", cls:"b"},
-  death: {t:"无畏",     tip:"本局死亡次数全场最多", cls:"b"},
-  kda:   {t:"KDA王",    tip:"本局(击杀+助攻)/死亡 最高", cls:"b"},
-  penta: {t:"五杀",     tip:"单局内连续击杀 5 人", cls:"b"},
-  quad:  {t:"四杀",     tip:"单局内连续击杀 4 人", cls:"b"},
-  triple:{t:"三杀",     tip:"单局内连续击杀 3 人", cls:"b"},
+  mvp:   {t:"MVP",     tip:"本局系统评定的最佳玩家", cls:"b-mvp"},
+  svp:   {t:"SVP",     tip:"本局败方表现最佳", cls:"b-svp"},
+  dmg:   {t:"输出王",   tip:"本局对英雄伤害全场最高", cls:"b-dmg"},
+  tank:  {t:"承伤王",   tip:"本局承受伤害全场最高", cls:"b-tank"},
+  ast:   {t:"助攻王",   tip:"本局助攻全场最高", cls:"b-ast"},
+  gold:  {t:"经济王",   tip:"本局金币收入全场最高", cls:"b-gold"},
+  cs:    {t:"补刀王",   tip:"本局补刀数全场最高", cls:"b-cs"},
+  death: {t:"无畏",     tip:"本局死亡次数全场最多", cls:"b-death"},
+  kda:   {t:"KDA王",    tip:"本局(击杀+助攻)/死亡 最高", cls:"b-kda"},
+  penta: {t:"五杀",     tip:"单局内连续击杀 5 人", cls:"b-penta"},
+  quad:  {t:"四杀",     tip:"单局内连续击杀 4 人", cls:"b-quad"},
+  triple:{t:"三杀",     tip:"单局内连续击杀 3 人", cls:"b-triple"},
 
   immortal:{t:"一命通关", tip:"神话 · 整局一次没死", cls:"r-myth"},
   onedeath:{t:"再来一次", tip:"神话 · 整局只死一次", cls:"r-myth"},
@@ -476,13 +508,13 @@ function render(name) {
   const BORDER = ["mvp","svp","dmg","tank","ast","gold","cs","death","kda","penta","quad","triple"];
   const bdHtml = BORDER.filter(k => p.bd[k]).map(k => {
     const b = BADGES[k] || {t:k, tip:""};
-    return `<span class="bdg" title="${esc(b.tip)}">${b.t} <b>×${p.bd[k]}</b></span>`;
+    return `<span class="bdg ${b.cls || ""}" title="${esc(b.tip)}">${b.t} <b>×${p.bd[k]}</b></span>`;
   }).join("") || '<div class="empty">暂无</div>';
 
   const EGGS = ["immortal","onedeath","dblpenta","dblquad","dmg200k","dmg100k","ironwall","tycoon","kda20","kill47","kill30","ast50","reaper","death20"];
   const egHtml = EGGS.filter(k => p.eg[k] && p.eg[k].length).map(k => {
     const b = BADGES[k] || {t:k, tip:""};
-    return `<button class="egg" title="${esc(b.tip)}" onclick="openEgg('${k}')">${b.t} <b>×${p.eg[k].length}</b></button>`;
+    return `<button class="egg ${b.cls || ""}" title="${esc(b.tip)}" onclick="openEgg('${k}')">${b.t} <b>×${p.eg[k].length}</b></button>`;
   }).join("") || '<div class="empty">尚未获得</div>';
 
   const rgHtml = p.rg.map(m => `
@@ -513,6 +545,7 @@ function render(name) {
   const mtHtml = p.mt.map(x => `<div class="miniline"><span class="mn">${esc(x.n)}</span><b style="color:#2ea043">${x.g}场 ${x.r}%</b></div>`).join("") || '<div class="empty">暂无</div>';
   const foHtml = p.fo.map(x => `<div class="miniline"><span class="mn">${esc(x.n)}</span><b style="color:${x.r <= 40 ? "#f85149" : "var(--fg-3)"}">${x.g}场 ${x.r}%</b></div>`).join("") || '<div class="empty">暂无</div>';
 
+  root.style.setProperty("--tc", c);
   root.innerHTML = `
     <div class="ptop">
       <span class="ptier" style="background:${c}22;color:${c}">${p.t}</span>
