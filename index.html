@@ -182,7 +182,29 @@ html,body{max-width:100%; overflow-x:hidden}
 .card:hover{border-color:var(--tc);transform:translateY(-2px)}
 .card.dim{opacity:.45}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;
-              background:var(--tc);opacity:.7}
+              background:linear-gradient(90deg,transparent,var(--tc),transparent);
+              opacity:.85}
+/* 渐变描边：四个角亮、中间淡 */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+             padding:1px;
+             background:linear-gradient(135deg,var(--tc) 0%,transparent 32%,transparent 68%,var(--tc) 100%);
+             -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+             -webkit-mask-composite:xor;
+             mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+             mask-composite:exclude;
+             opacity:.5;transition:opacity .22s}
+.card:hover::after{opacity:1}
+/* S 级金色辉光 */
+.card[data-tier="S"]{border-color:rgba(245,197,66,.35);
+  box-shadow:0 0 0 1px rgba(245,197,66,.18),0 8px 28px -8px rgba(245,197,66,.28)}
+.card[data-tier="S"]:hover{box-shadow:0 0 0 1px rgba(245,197,66,.35),0 12px 32px -6px rgba(245,197,66,.4)}
+/* A 级紫色辉光 */
+.card[data-tier="A"]{border-color:rgba(181,123,255,.32);
+  box-shadow:0 0 0 1px rgba(181,123,255,.14),0 8px 26px -10px rgba(181,123,255,.28)}
+.card[data-tier="A"]:hover{box-shadow:0 0 0 1px rgba(181,123,255,.3),0 12px 30px -8px rgba(181,123,255,.38)}
+/* B 级蓝色微光 */
+.card[data-tier="B"]{border-color:rgba(79,156,249,.25)}
+.card[data-tier="B"]:hover{box-shadow:0 8px 24px -12px rgba(79,156,249,.3)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .top .left{display:flex;align-items:center;gap:8px}
 .rank{color:var(--fg-5);font-size:12px;font-weight:600;min-width:26px}
@@ -233,9 +255,9 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="stat-row"><div class="stat"><b>114</b><span>有效对局</span></div><div class="stat"><b>45</b><span>玩家总数</span></div><div class="stat"><b>35</b><span>登场 >5 局</span></div><div class="stat"><b>9.35</b><span>均分基准</span></div><div class="stat"><b>08-17 → 12-10</b><span>时间跨度</span></div></div>
 </header>
 <div class="page">
-<div class="stamp">数据更新于 2026-12-11 18:41</div>
+<div class="stamp">数据更新于 2026-12-11 18:44</div>
 <div class="grid">
-<div class="card" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
+<div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="热心的树叶#47657" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#1</span><span class="tier">S</span></span>
@@ -246,7 +268,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了58场65%胜率，输出和伤害都很高，但扛伤偏少，人头拿得并不多</div>
   <div class="meta">64 场 · 胜率 67.2%</div>
 </div>
-<div class="card" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
+<div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="别打名名惹#62828" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#2</span><span class="tier">S</span></span>
@@ -257,7 +279,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">73%胜率打了41场，参团和生存都还行，但输出和承伤在同局里都偏中下游</div>
   <div class="meta">40 场 · 胜率 72.5%</div>
 </div>
-<div class="card" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
+<div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="小惊情#61142" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#3</span><span class="tier">S</span></span>
@@ -268,7 +290,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">11场赢8场，经济拿得多，生存能力不错，但输出和参团在同局里不算突出</div>
   <div class="meta">11 场 · 胜率 72.7%</div>
 </div>
-<div class="card" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
+<div class="card" data-tier="S" style="--tc:#f5c542;--tbg:rgba(245,197,66,.13)"
      data-name="sawa111#75618" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#4</span><span class="tier">S</span></span>
@@ -279,7 +301,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">参团率特别高，击杀占比低纯靠助攻，玩了13场赢了11把，胜率惊人</div>
   <div class="meta">13 场 · 胜率 84.6%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="怎奈何路遥远#12305" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#5</span><span class="tier">A</span></span>
@@ -290,7 +312,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">MVP 和 SVP 加起来拿了 26 个，将近一半局都是全场最亮眼的人，可惜胜率只有 43%</div>
   <div class="meta">49 场 · 胜率 42.9%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="无上魔爹#21353" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#6</span><span class="tier">A</span></span>
@@ -301,7 +323,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">伤害输出很高，但参团率偏低，经济不错但团战参与度有待提高。</div>
   <div class="meta">30 场 · 胜率 50.0%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="摸鱼王帕秋莉#59106" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#7</span><span class="tier">A</span></span>
@@ -312,7 +334,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">输出和参团都在中游水平，但生存能力比较低，容易成为集火目标。</div>
   <div class="meta">15 场 · 胜率 66.7%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="培根菜不好吃#50791" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#8</span><span class="tier">A</span></span>
@@ -323,7 +345,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了 87 场，胜率接近 60%，数据均衡，是那种稳定上分但风格不突出的选手</div>
   <div class="meta">89 场 · 胜率 59.6%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="缪缪芏#94083" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#9</span><span class="tier">A</span></span>
@@ -334,7 +356,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了不少场胜率不错，输出和经济都略高于中位，拿过两次四杀</div>
   <div class="meta">61 场 · 胜率 62.3%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="初念与往#63692" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#10</span><span class="tier">A</span></span>
@@ -345,7 +367,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">胜率惊人，打法偏助攻，不过生存位次比较靠后</div>
   <div class="meta">13 场 · 胜率 84.6%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="听说我长了嘲讽脸#44587" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#11</span><span class="tier">A</span></span>
@@ -356,7 +378,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了快60场胜率不到四成，承伤和输出都不突出，但三杀四杀拿了不少。</div>
   <div class="meta">57 场 · 胜率 38.6%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="极度悲伤的魔龙#52117" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#12</span><span class="tier">A</span></span>
@@ -367,7 +389,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">玩得最多胜率也高，输出顶级，就是死得有点多，参团也偏低</div>
   <div class="meta">58 场 · 胜率 65.5%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="小白勇闯三国#98248" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#13</span><span class="tier">A</span></span>
@@ -378,7 +400,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">输出偏低但承伤和参团都不错，典型的坦克打法，为团队扛下了不少伤害。</div>
   <div class="meta">10 场 · 胜率 60.0%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="Romance梅#45104" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#14</span><span class="tier">A</span></span>
@@ -389,7 +411,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了快70场胜率偏低，输出不错但死得太多，SVP比MVP还多5个</div>
   <div class="meta">70 场 · 胜率 38.6%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="一道定江山#80200" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#15</span><span class="tier">A</span></span>
@@ -400,7 +422,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打得像辅助，参团多但击杀占比极低，承伤比输出高，最近几局都输了。</div>
   <div class="meta">27 场 · 胜率 40.7%</div>
 </div>
-<div class="card" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="Evergarden薇#41034" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#16</span><span class="tier">A</span></span>
@@ -411,7 +433,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打得挺多但胜率挣扎，输出挺高却总活不下来，SVP次数比MVP还多。</div>
   <div class="meta">37 场 · 胜率 48.6%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="躺赢绝活哥#24692" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#17</span><span class="tier">B</span></span>
@@ -422,7 +444,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">参团很积极，但击杀占比偏低，拿了助攻人头归队友，像是个团队辅助手。</div>
   <div class="meta">24 场 · 胜率 54.2%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="假人辅助变废为宝#48666" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#18</span><span class="tier">B</span></span>
@@ -433,7 +455,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">补刀快五十了，伤害承伤都在均线徘徊，玩得像个另类辅助</div>
   <div class="meta">25 场 · 胜率 52.0%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="czxzzz#28476" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#19</span><span class="tier">B</span></span>
@@ -444,7 +466,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了59场胜率才36%，SVP比MVP多，经典尽力局局长</div>
   <div class="meta">55 场 · 胜率 38.2%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="甜甜小牛#97673" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#20</span><span class="tier">B</span></span>
@@ -455,7 +477,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了快五十场胜率却没过四成，SVP比MVP还多一个，经常尽力局</div>
   <div class="meta">46 场 · 胜率 39.1%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="长生剑#62958" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#21</span><span class="tier">B</span></span>
@@ -466,7 +488,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">输出和经济都还行，但生存分太低了，动不动就死，难怪胜率上不去</div>
   <div class="meta">29 场 · 胜率 31.0%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="稻易子#81046" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#22</span><span class="tier">B</span></span>
@@ -477,7 +499,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">玩辅助的，参团率极高，人头基本都让了，就是经济倒数输出垫底。</div>
   <div class="meta">12 场 · 胜率 50.0%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="纸偶人#46713" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#23</span><span class="tier">B</span></span>
@@ -488,7 +510,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">七场输多赢少，参团67算是很积极了，可惜生存位只有39</div>
   <div class="meta">7 场 · 胜率 42.9%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="已经在办理入学了#73098" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#24</span><span class="tier">B</span></span>
@@ -499,7 +521,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了四十多场胜率不到四成，承伤比输出高，扛得多但输得也多。</div>
   <div class="meta">39 场 · 胜率 41.0%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="明日小路#25147" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#25</span><span class="tier">B</span></span>
@@ -510,7 +532,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了14场胜率不高，但补刀和经济位次都挺靠前，输出和承伤在中游徘徊，偏助攻的打法。</div>
   <div class="meta">14 场 · 胜率 35.7%</div>
 </div>
-<div class="card" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="满怀爱意i#61229" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#26</span><span class="tier">B</span></span>
@@ -521,7 +543,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了11场胜率过半，输出偏低但参团还行，最近三连败有点背</div>
   <div class="meta">11 场 · 胜率 54.5%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="神gun纪元#62457" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#27</span><span class="tier">C</span></span>
@@ -532,7 +554,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">玩得很少，胜率一般，但参团做得还行，就是伤害和承伤都偏低。</div>
   <div class="meta">6 场 · 胜率 33.3%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="生仔未必就系福#81857" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#28</span><span class="tier">C</span></span>
@@ -543,7 +565,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">参团偏低，偶尔能打出高光局但输多赢少，活跃时间太短了。</div>
   <div class="meta">6 场 · 胜率 33.3%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="奏者ww#70699" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#29</span><span class="tier">C</span></span>
@@ -554,7 +576,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了11场胜率不到四成，伤害承伤都是中游，生存比较差容易死。</div>
   <div class="meta">11 场 · 胜率 36.4%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="只因度#52871" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#30</span><span class="tier">C</span></span>
@@ -565,7 +587,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了53场还是C级，输出垫底，纯靠挨打混一混。</div>
   <div class="meta">59 场 · 胜率 45.8%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="千雪不会玩101#49780" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#31</span><span class="tier">C</span></span>
@@ -576,7 +598,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打了21场胜率57%，输出倒数但参团积极，典型的辅助打法</div>
   <div class="meta">21 场 · 胜率 57.1%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="种田流谋吕布#55923" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#32</span><span class="tier">C</span></span>
@@ -587,7 +609,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">经济倒数第一，钱全让给队友了，参团跟得上但生存比较差。</div>
   <div class="meta">6 场 · 胜率 33.3%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="暮雨晨风#58416" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#33</span><span class="tier">C</span></span>
@@ -598,7 +620,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">七局只赢了一场，评分一直不低，但就是很难赢下来。</div>
   <div class="meta">7 场 · 胜率 14.3%</div>
 </div>
-<div class="card" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="shian#84029" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#34</span><span class="tier">C</span></span>
@@ -609,7 +631,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">坦克玩得多，补刀只有27个，一场能死10次以上，生存和参团都偏低。</div>
   <div class="meta">28 场 · 胜率 32.1%</div>
 </div>
-<div class="card" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="苍州州#39404" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank">#35</span><span class="tier">D</span></span>
@@ -620,7 +642,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">打得很肉，承伤75百分位，但输出和生存都很低，经济也差，赢了也累。</div>
   <div class="meta">16 场 · 胜率 37.5%</div>
 </div>
-<div class="card dim" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
+<div class="card dim" data-tier="A" style="--tc:#b57bff;--tbg:rgba(181,123,255,.13)"
      data-name="绝活哥恩混#84655" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">A</span></span>
@@ -631,7 +653,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">一天打了五把，参团率很高，经济在同局里领先不少</div>
   <div class="meta">5 场 · 胜率 60.0%</div>
 </div>
-<div class="card dim" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
+<div class="card dim" data-tier="B" style="--tc:#4f9cf9;--tbg:rgba(79,156,249,.13)"
      data-name="伊苏林蒂竹节虫#77105" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">B</span></span>
@@ -642,7 +664,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">只打三场拿了个四杀，DPM分位很高，但参团率低到只有19</div>
   <div class="meta">3 场 · 胜率 66.7%</div>
 </div>
-<div class="card dim" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="ikun杰哥#30072" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
@@ -653,7 +675,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">参团率低得离谱，承伤挺高但经济没转化成作用，SVP拿得比胜场多。</div>
   <div class="meta">5 场 · 胜率 40.0%</div>
 </div>
-<div class="card dim" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="吃吃吃吃面丶#70926" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
@@ -664,7 +686,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">就玩了两把，生存能力出奇地高，但输出和补刀在同队里都不算突出。</div>
   <div class="meta">2 场 · 胜率 50.0%</div>
 </div>
-<div class="card dim" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="中单支援意外泡泉#51468" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
@@ -675,7 +697,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">同样只打了两场，参团非常积极，可惜输出和承伤都有点跟不上。</div>
   <div class="meta">2 场 · 胜率 50.0%</div>
 </div>
-<div class="card dim" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
+<div class="card dim" data-tier="C" style="--tc:#7b8794;--tbg:rgba(123,135,148,.12)"
      data-name="快手TV封神索#43229" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">C</span></span>
@@ -686,7 +708,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote"></div>
   <div class="meta">1 场 · 胜率 0.0%</div>
 </div>
-<div class="card dim" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="投降点否折磨队友#55663" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
@@ -697,7 +719,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">只打了两场卡兹克和凯特琳，经济吃得高但参团倒数第一，生存是零。</div>
   <div class="meta">2 场 · 胜率 0.0%</div>
 </div>
-<div class="card dim" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="Elf丶樱祈#17862" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
@@ -708,7 +730,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">只打了两场，数据惨淡，生存和输出都不太行。</div>
   <div class="meta">2 场 · 胜率 50.0%</div>
 </div>
-<div class="card dim" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="齐柏林伯爵#80248" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
@@ -719,7 +741,7 @@ html,body{max-width:100%; overflow-x:hidden}
   <div class="cardnote">承伤很高但死亡率也高，补刀才12个，经济百分位是零，打得太穷了。</div>
   <div class="meta">2 场 · 胜率 0.0%</div>
 </div>
-<div class="card dim" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
+<div class="card dim" data-tier="D" style="--tc:#a84b4b;--tbg:rgba(168,75,75,.13)"
      data-name="唯黄粱一梦#23002" onclick="location.href='player.html?name='+encodeURIComponent(this.dataset.name)">
   <div class="top">
     <span class="left"><span class="rank na">—</span><span class="tier">D</span></span>
