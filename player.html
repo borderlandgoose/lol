@@ -118,6 +118,9 @@ html,body{max-width:100%; overflow-x:hidden}
        padding:9px 11px}
 .stat .k{font-size:11.5px;color:var(--fg-4);margin-bottom:4px}
 .stat .v{font-size:15.5px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat .v.up{color:#3fb950}
+.stat .v.down{color:#f85149}
+.stat.span2{grid-column:span 2}
 
 .sec{margin-bottom:16px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -483,7 +486,9 @@ function render(name) {
     ["游戏内均分", p.score],
     ["近期游戏分", p.recent],
     ["活跃天数", p.days + " 天"],
-  ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")
+    + `<div class="stat span2"><div class="k">最长连胜</div><div class="v up">${p.bw} 场</div></div>`
+    + `<div class="stat span2"><div class="k">最长连败</div><div class="v down">${p.bl} 场</div></div>`;
 
   // 把某期游戏分换算成同口径的 strength
   // raw = 0.42*当期score_norm + 0.58*其他维度(生涯固定)
@@ -575,15 +580,6 @@ function render(name) {
 
     <div class="row2">
       <div class="sec">
-        <div class="sectitle">连胜记录 <span style="color:var(--fg-5);font-weight:400;font-size:11px">（仅自定义对局）</span></div>
-        <div class="chartbox">
-          <div class="streaks">
-            <div><span>最长连胜</span><b class="up">${p.bw} 场</b></div>
-            <div><span>最长连败</span><b class="down">${p.bl} 场</b></div>
-          </div>
-        </div>
-      </div>
-      <div class="sec">
         <div class="sectitle">伤害构成</div>
         <div class="chartbox">
           <div class="dmgbar">
@@ -597,6 +593,10 @@ function render(name) {
             <span><i style="background:#e6edf3"></i>真实 ${p.true}%</span>
           </div>
         </div>
+      </div>
+      <div class="sec">
+        <div class="sectitle">英雄胜率（≥2 场）</div>
+        <div class="champgrid">${cwHtml}</div>
       </div>
     </div>
 
@@ -618,25 +618,25 @@ function render(name) {
 
     <div class="row2">
       <div class="sec">
-        <div class="sectitle">英雄胜率（≥2 场）</div>
-        <div class="champgrid">${cwHtml}</div>
-      </div>
-      <div class="sec">
         <div class="sectitle">常用英雄</div>
         <div class="champgrid">${allChamps}</div>
       </div>
+      <div class="sec">
+        <div class="sectitle">最佳搭档 / 最难打</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <div style="font-size:11px;color:var(--fg-5);margin-bottom:5px">同队 ≥2 场</div>
+            ${mtHtml}
+          </div>
+          <div>
+            <div style="font-size:11px;color:var(--fg-5);margin-bottom:5px">对面 ≥2 场</div>
+            ${foHtml}
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="row2">
-      <div class="sec">
-        <div class="sectitle">最佳搭档（同队 ≥2 场）</div>
-        ${mtHtml}
-      </div>
-      <div class="sec">
-        <div class="sectitle">最难打的人（对面 ≥2 场）</div>
-        ${foHtml}
-      </div>
-    </div>`;
+`;
 }
 
 function openEgg(key) {
