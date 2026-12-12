@@ -566,7 +566,13 @@ function render(name) {
     return `<span class="bdg ${b.cls || ""}" title="${esc(b.tip)}">${b.t} <b>×${p.bd[k]}</b></span>`;
   }).join("") || '<div class="empty">暂无</div>';
 
-  const EGGS = ["immortal","onedeath","dblpenta","dblquad","dmg200k","dmg100k","dmg4396","dmg114514","ironwall","tycoon","kda20","kill47","kill30","ast50","cc200","cc150","reaper","death20"];
+  // 按稀有度排：神话（金）→ 传说（紫）→ 史诗（蓝），同档内按定义顺序
+  const EGGS = [
+    "immortal","onedeath","dblpenta","dmg200k","dmg4396","dmg114514",
+    "kill47","kill30","cc200","reaper",
+    "dblquad","ironwall","tycoon","kda20","death20",
+    "dmg100k","ast50","cc150"
+  ];
   const egHtml = EGGS.filter(k => p.eg[k] && p.eg[k].length).map(k => {
     const b = BADGES[k] || {t:k, tip:""};
     return `<button class="egg ${b.cls || ""}" title="${esc(b.tip)}" onclick="openEgg('${k}')">${b.t} <b>×${p.eg[k].length}</b></button>`;
