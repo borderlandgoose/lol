@@ -127,6 +127,25 @@ html,body{max-width:100%; overflow-x:hidden}
          overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc .st{font-size:13px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
 
+.pickedbar{display:flex;align-items:flex-start;gap:10px;padding:11px 0 13px;
+            border-bottom:1px solid var(--line);margin-bottom:14px;min-height:52px}
+.plabel{font-size:11.5px;color:var(--fg-4);flex:0 0 auto;padding-top:7px;letter-spacing:.5px}
+.picked{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.pnone{font-size:12px;color:var(--fg-5);padding-top:6px}
+.pchip{display:inline-flex;align-items:center;gap:7px;padding:4px 8px 4px 9px;
+        background:var(--bg-elev);border:1px solid var(--line);border-radius:6px;
+        cursor:pointer;transition:.12s;font-size:12px;user-select:none}
+.pchip:hover{border-color:rgba(248,81,73,.5);background:rgba(248,81,73,.06)}
+.pchip b{font-weight:600;color:var(--fg)}
+.pchip i{font-style:normal;color:var(--fg-4);font-variant-numeric:tabular-nums;font-size:11px}
+.pchip em{font-style:normal;color:var(--fg-5);font-size:13px;line-height:1;margin-left:1px}
+.pchip:hover em{color:var(--red)}
+.pchip[data-t="S"]{border-left:2px solid rgba(240,136,62,.75)}
+.pchip[data-t="A"]{border-left:2px solid rgba(46,160,67,.65)}
+.pchip[data-t="B"]{border-left:2px solid rgba(88,166,255,.6)}
+.pchip[data-t="C"]{border-left:2px solid rgba(139,148,158,.5)}
+.pchip[data-t="D"]{border-left:2px solid rgba(110,118,129,.35)}
+
 .result{display:none}
 .result.on{display:block}
 .diffbar{display:flex;align-items:center;gap:14px;margin-bottom:16px;
@@ -195,6 +214,11 @@ html,body{max-width:100%; overflow-x:hidden}
   <button class="btn" id="selTop">选前 10</button>
   <button class="btn primary" id="go">开始分队</button>
   <span class="hint" id="cnt">已选 0 人</span>
+</div>
+
+<div class="pickedbar">
+  <span class="plabel">已选</span>
+  <div class="picked" id="picked"><span class="pnone">还没选人，点下面的卡片加入</span></div>
 </div>
 
 <div class="pool" id="pool"></div>
@@ -284,9 +308,41 @@ function renderPool() {
   updateCnt();
 }
 
+const BYNAME = {};
+DATA.forEach(p => { BYNAME[p.name] = p; });
+
+function renderPicked() {
+  const box = $("picked");
+  const names = Array.from(picked);
+  if (!names.length) {
+    box.innerHTML = '<span class="pnone">还没选人，点下面的卡片加入</span>';
+    return;
+  }
+  box.innerHTML = names.map(n => {
+    const p = BYNAME[n] || {};
+    return `<span class="pchip" data-t="${p.t || ""}" data-n="${esc(n)}" title="点一下移出">
+      <b>${esc(n)}</b><i>${p.s ?? ""}</i><em>×</em>
+    </span>`;
+  }).join("");
+
+  box.querySelectorAll(".pchip").forEach(el => {
+    el.onclick = () => unpick(el.dataset.n);
+  });
+}
+
+function unpick(n) {
+  if (!picked.has(n)) return;
+  picked.delete(n);
+  document.querySelectorAll(".pc").forEach(el => {
+    if (el.dataset.n === n) el.classList.remove("on");
+  });
+  updateCnt();
+}
+
 function updateCnt() {
   $("cnt").textContent = `已选 ${picked.size} 人`;
   $("go").disabled = picked.size < 2;
+  renderPicked();
 }
 
 function gauss(rng) {
