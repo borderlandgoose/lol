@@ -267,12 +267,12 @@ html,body{max-width:100%; overflow-x:hidden}
   .lhdr .t,.lrow .t{font-size:12px}
   .lhdr .lu,.lrow .lu{display:none}
   .pl{padding:10px 11px;margin-bottom:8px}
-  .ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
-       gap:5px 8px;font-size:13px;align-items:center}
-  .ph .n{flex:none;min-width:0;max-width:100%}
+  .ph{display:flex;flex-wrap:wrap;gap:3px 6px;font-size:13px;align-items:center}
+  .ph .n{flex:1 1 auto;min-width:0}
   .ph .lv{display:none}
+  .ph .s{flex:0 0 100%;order:99;text-align:right;margin-top:-1px}
   .ph .c{display:none}
-  .ph .k{font-size:12.5px;justify-self:end}
+  .ph .k{font-size:12.5px;flex:0 0 auto}
   .ph .s{font-size:13px;min-width:36px}
   .ph .foes{display:none}
   .av{width:24px;height:24px}
