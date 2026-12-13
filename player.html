@@ -213,8 +213,8 @@ html,body{max-width:100%; overflow-x:hidden}
 .egg{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:var(--bg-elev);
      border:1px solid rgba(188,140,255,.35);border-radius:6px;font-size:12.5px;
      color:#c9a6ff;cursor:pointer;transition:.12s;font:inherit;font-size:12.5px;min-height:34px}
-.egg:hover{border-color:rgba(188,140,255,.7);background:rgba(188,140,255,.1);color:#d9c0ff}
-.egg b{color:#e5d4ff;font-variant-numeric:tabular-nums;font-weight:700}
+.egg:hover{filter:brightness(1.12)}
+.egg b{color:inherit;opacity:.72;font-variant-numeric:tabular-nums;font-weight:700}
 
 .eggmodal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(3px);
           z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
@@ -224,6 +224,9 @@ html,body{max-width:100%; overflow-x:hidden}
         position:relative;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .egghead{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
 .egghead h3{margin:0;font-size:19px;color:#c9a6ff;font-weight:700}
+.egghead h3.r-myth{color:#f0b93b;text-shadow:0 0 12px rgba(240,185,59,.25)}
+.egghead h3.r-legend{color:#c9a6ff}
+.egghead h3.r-epic{color:#7ea6f0}
 .egghead span{font-size:12.5px;color:var(--fg-4);font-variant-numeric:tabular-nums}
 .eggtip{font-size:12.5px;color:var(--fg-4);margin-bottom:16px;padding-bottom:14px;
         border-bottom:1px solid var(--line)}
@@ -721,7 +724,9 @@ function openEgg(key) {
       <span class="garrow">›</span>
     </a>`).join("");
 
-  document.getElementById("eggtitle").textContent = b.t;
+  const et = document.getElementById("eggtitle");
+  et.textContent = b.t;
+  et.className = b.cls || "";
   document.getElementById("eggtip").textContent = b.tip;
   document.getElementById("eggcount").textContent = list.length + " 次";
   document.getElementById("egglist").innerHTML = html;
