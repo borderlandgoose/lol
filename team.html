@@ -100,6 +100,8 @@ html,body{max-width:100%; overflow-x:hidden}
 .q::placeholder{color:var(--fg-5)}
 .q:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,185,59,.12)}
 .qinfo{font-size:11.5px;color:var(--fg-4);font-variant-numeric:tabular-nums;min-width:52px}
+.pc .new{font-size:10px;font-weight:700;color:#3fb950;background:rgba(63,185,80,.15);
+          border-radius:3px;padding:1px 5px;flex:0 0 auto;line-height:1.6}
 .pc.hit{border-color:var(--gold);background:rgba(240,185,59,.09);
          box-shadow:0 0 0 1px var(--gold),0 0 12px rgba(240,185,59,.15)}
 .pc.hit .nm{color:var(--gold);font-weight:700}
@@ -130,7 +132,7 @@ html,body{max-width:100%; overflow-x:hidden}
 .pc.on .st{color:#fff}
 .pc.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;
                 background:#e6edf3;border-radius:0 2px 2px 0}
-.pc.dim{opacity:.42}
+.pc.dim{opacity:.88}
 .pc.miss{opacity:.2}
 .pc input{display:none}
 .pc .t{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:3px;flex:0 0 auto}
@@ -284,9 +286,11 @@ function card(p) {
   const on = picked.has(p.name) ? " on" : "";
   const dim = p.g <= 5 ? " dim" : "";
   const sub = p.act ? "" : `<span class="idle">${p.idle} 天未打</span>`;
+  const isNew = p.g <= 5 ? `<span class="new" title="只打了 ${p.g} 场">新</span>` : "";
   return `<label class="pc${on}${dim}" data-tier="${p.t}" data-n="${esc(p.name)}">
     <span class="t" style="background:${TIER[p.t]}22;color:${TIER[p.t]}">${p.t}</span>
     <span class="nm">${esc(p.name)}</span>
+    ${isNew}
     <span class="st">${p.s}</span>
     ${sub}
   </label>`;
