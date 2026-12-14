@@ -647,11 +647,11 @@ function render(name) {
 
     <div class="row2">
       <div class="sec">
-        <div class="sectitle">整体分 · 按周 <span style="color:var(--fg-5);font-weight:400;font-size:11px">（优于生涯均值时会超过 100）</span></div>
+        <div class="sectitle">整体分 · 按周</div>
         <div class="chartbox">${wk.length > 1 ? spark(wk, wl, "#58a6ff", NARROW ? 360 : 520, NARROW ? 130 : 150) : '<div class="empty">周数据不足</div>'}</div>
       </div>
       <div class="sec">
-        <div class="sectitle">整体分 · 按天 <span style="color:var(--fg-5);font-weight:400;font-size:11px">（优于生涯均值时会超过 100）</span></div>
+        <div class="sectitle">整体分 · 按天</div>
         <div class="chartbox">${dy.length > 1 ? spark(dy, dl, "#2ea043", NARROW ? 360 : 520, NARROW ? 130 : 150) : '<div class="empty">日数据不足</div>'}</div>
       </div>
     </div>
