@@ -94,6 +94,16 @@ html,body{max-width:100%; overflow-x:hidden}
 }
 
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:6px;
+    padding:6px 11px;color:var(--fg);font-size:13px;font-family:var(--ui);
+    width:170px;outline:none;transition:.15s}
+.q::placeholder{color:var(--fg-5)}
+.q:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,185,59,.12)}
+.qinfo{font-size:11.5px;color:var(--fg-4);font-variant-numeric:tabular-nums;min-width:52px}
+.pc.hit{border-color:var(--gold);background:rgba(240,185,59,.09);
+         box-shadow:0 0 0 1px var(--gold),0 0 12px rgba(240,185,59,.15)}
+.pc.hit .nm{color:var(--gold);font-weight:700}
+
 .btn{background:var(--bg-elev);border:1px solid var(--line-strong);color:var(--fg-2);
      border-radius:var(--r);padding:11px 18px;font:inherit;font-size:13.5px;min-height:44px;
      cursor:pointer;transition:.15s}
@@ -121,6 +131,7 @@ html,body{max-width:100%; overflow-x:hidden}
 .pc.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;
                 background:#e6edf3;border-radius:0 2px 2px 0}
 .pc.dim{opacity:.42}
+.pc.miss{opacity:.2}
 .pc input{display:none}
 .pc .t{font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:3px;flex:0 0 auto}
 .pc .nm{flex:1 1 auto;min-width:0;font-size:13px;color:var(--fg);
@@ -209,6 +220,8 @@ html,body{max-width:100%; overflow-x:hidden}
 </div>
 
 <div class="bar">
+  <input class="q" id="q" placeholder="搜玩家名" autocomplete="off" spellcheck="false">
+  <span class="qinfo" id="qinfo"></span>
   <button class="btn" id="selAll">全选</button>
   <button class="btn" id="selNone">清空</button>
   <button class="btn" id="selTop">选前 10</button>
@@ -279,6 +292,45 @@ function card(p) {
   </label>`;
 }
 
+let _qT = null;
+function applySearch() {
+  const inp = $("q");
+  const kw = (inp ? inp.value : "").trim().toLowerCase();
+  const all = document.querySelectorAll(".pc");
+  const info = $("qinfo");
+
+  if (!kw) {
+    all.forEach(el => el.classList.remove("hit", "miss"));
+    if (info) info.textContent = "";
+    return;
+  }
+
+  let n = 0, first = null;
+  all.forEach(el => {
+    const nm = (el.dataset.n || "").toLowerCase();
+    const hit = nm.includes(kw);
+    el.classList.toggle("hit", hit);
+    el.classList.toggle("miss", !hit);
+    if (hit) { n++; if (!first) first = el; }
+  });
+
+  if (info) info.textContent = n ? `${n} 个` : "没找到";
+  if (n === 1 && first) first.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
+function bindSearch() {
+  const inp = $("q");
+  if (!inp) return;
+  inp.addEventListener("input", () => {
+    clearTimeout(_qT);
+    _qT = setTimeout(applySearch, 120);
+  });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Escape") { inp.value = ""; applySearch(); }
+    e.stopPropagation();
+  });
+}
+
 function bindPool(root) {
   root.querySelectorAll(".pc").forEach(el => {
     el.onclick = () => {
@@ -337,6 +389,7 @@ function unpick(n) {
     if (el.dataset.n === n) el.classList.remove("on");
   });
   updateCnt();
+  applySearch();
 }
 
 function updateCnt() {
@@ -462,6 +515,8 @@ function doSplit() {
     r.d < 3 ? "很均衡" : r.d < 8 ? "略有差距" : "差距偏大，建议再换一种";
 }
 
+bindSearch();
+
 $("selAll").onclick = () => { picked = new Set(DATA.map(p => p.name)); renderPool(); };
 $("selNone").onclick = () => { picked.clear(); renderPool(); $("result").classList.remove("on"); };
 $("selTop").onclick = () => {
@@ -481,5 +536,13 @@ if (new URLSearchParams(location.search).get("last") === "1" && LAST10.length) {
 } else {
   renderPool();
 }
+
+// 支持 team.html?q=名字 直接带搜索（必须在 renderPool 之后，否则卡片还没渲染）
+(function () {
+  const pre = new URLSearchParams(location.search).get("q");
+  if (!pre) return;
+  const inp = $("q");
+  if (inp) { inp.value = pre; applySearch(); }
+})();
 </script>
 </body></html>
