@@ -646,8 +646,8 @@ function render(name) {
     ${p.note ? `<div class="pnote">${esc(p.note)}${p.ndate ? `<span class="pndate">评语 ${p.ndate}</span>` : ""}</div>` : ""}
 
     <div class="layout">
-      <div>${p.g < 5
-        ? `<div class="radar-na">样本不足 5 场<b>雷达图需要至少 5 场才有参考价值</b></div>`
+      <div>${p.g <= 5
+        ? `<div class="radar-na">样本不足 5 场<b>超过 5 场后显示雷达图</b></div>`
         : radarBig(p, 280)}</div>
       <div class="stats">${stats}</div>
     </div>
