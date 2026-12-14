@@ -494,8 +494,9 @@ function spark(vals, labels, color, w, h) {
 }
 
 function radarBig(p, size) {
-  // DPM 和输出相关 0.916，重复；换 KDA（与生存 0.798、与强度仅 0.597）
-  const dims = [["输出","dmg"],["承伤","taken"],["生存","survive"],["参团","assist"],["经济","gold"],["KDA","kda"]];
+  // 输出与 DPM 相关 0.916、与强度排名 0.773，重复最高的一项让位给 KDA（0.537）
+  // 换后六维两两最大重复 0.828（经济↔DPM），比保留输出的 0.916 低
+  const dims = [["KDA","kda"],["承伤","taken"],["生存","survive"],["参团","assist"],["经济","gold"],["DPM","dpm"]];
   const cx = size/2, cy = size/2, R = size/2 - 54, n = 6;
   const pt = (i, r) => {
     const a = -Math.PI/2 + i * 2 * Math.PI / n;
