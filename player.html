@@ -451,10 +451,14 @@ function spark(vals, labels, color, w, h) {
                pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L") +
                ` L${pts[pts.length-1][0].toFixed(1)},${(padT + ih).toFixed(1)} Z`;
 
-  const yl = [hi, lo];
+  // 纵向刻度：按跨度切成 3-6 档，整数对齐后去重，保证有网格分隔不至于只剩上下两条
+  const tickN = Math.min(6, Math.max(3, Math.round(span) + 1));
+  const yl = [];
+  for (let i = 0; i < tickN; i++) yl.push(Math.round(lo + span * i / (tickN - 1)));
+  const ylU = [...new Set(yl)];
   const fmtAxis = v => String(Math.round(v));
   let grid = "";
-  for (const v of yl) {
+  for (const v of ylU) {
     const y = py(v);
     grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="#21262d" stroke-width="1" stroke-dasharray="3 3"/>`;
     grid += `<text x="${padL - 7}" y="${(y + 3.5).toFixed(1)}" fill="#6e7681" font-size="11" text-anchor="end">${fmtAxis(v)}</text>`;
